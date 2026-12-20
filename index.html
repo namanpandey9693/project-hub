@@ -1,160 +1,827 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Hub</title>
-    <meta name="description" content="A curated collection of my work, experiments, and tools.">
-    
+    <title>PROJECT.HUB — Digital Works, Creative Systems &amp; Archive</title>
+    <meta name="description" content="A curated collection of digital products, AI experiments, and software experiences built through technology and creativity.">
+    <meta name="keywords" content="Project Hub, digital archive, web development, artificial intelligence, creative technology, software engineering, portfolio">
+    <meta name="author" content="Naman Kumar Pandey">
+    <meta name="color-scheme" content="dark light">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://project-hub-9693.vercel.app/">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "PROJECT.HUB",
+            "url": "https://project-hub-9693.vercel.app/",
+            "description": "A curated collection of digital products, AI experiments, and software experiences."
+        }
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://project-hub-9693.vercel.app/">
+    <meta property="og:title" content="PROJECT.HUB — Digital Works &amp; Creative Systems">
+    <meta property="og:description" content="A curated collection of digital products, AI experiments, and software experiences.">
+    <meta property="og:site_name" content="PROJECT.HUB">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PROJECT.HUB — Digital Works &amp; Creative Systems">
+    <meta name="twitter:description" content="A curated collection of digital products, AI experiments, and software experiences.">
+
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4F8FFF">
+    <meta name="theme-color" content="#080808" id="theme-color-meta">
     <link rel="apple-touch-icon" href="assets/icons/project-hub-icon.svg">
-    
     <link rel="icon" type="image/svg+xml" href="assets/icons/project-hub-icon.svg">
-    
-    <!-- Google Fonts: Fraunces, Inter, JetBrains Mono -->
+
+    <!-- Enable progressive-enhancement reveal animations & prevent theme flash -->
+    <script>
+        (function () {
+            document.documentElement.classList.add('js-enabled');
+            try {
+                var saved = localStorage.getItem('ph-theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                    var meta = document.getElementById('theme-color-meta');
+                    if (meta) meta.setAttribute('content', saved === 'light' ? '#F3F1EC' : '#080808');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Fonts: Space Grotesk (Display), Instrument Serif (Editorial Italic), Inter (Body), JetBrains Mono (Technical) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/styles.css">
     <script type="module" src="js/main.js"></script>
 </head>
 <body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <header class="site-header">
+    <!-- Subtle Architectural Film Grain Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- GPU-Accelerated Top Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Custom Desktop Architectural Cursor Reticle -->
+    <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true">
+        <div class="cursor-dot"></div>
+        <div class="cursor-ring">
+            <span class="cursor-label" id="cursor-label"></span>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         HEADER / NAVIGATION
+         ================================================================ -->
+    <header class="site-header" id="site-header">
         <div class="container header-inner">
-            <a href="/" class="nav-logo">
-                <img src="assets/icons/project-hub-icon.svg" alt="" class="nav-logo-icon" width="20" height="20">
-                <span class="nav-logo-text">Project Hub</span>
+            <a href="#home" class="brand-mark" aria-label="PROJECT.HUB home">
+                <span class="brand-glyph" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1" y="1" width="22" height="22" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+                        <line x1="12" y1="12" x2="12" y2="4.5" stroke="currentColor" stroke-width="1.2"/>
+                        <line x1="12" y1="12" x2="19" y2="9.5" stroke="currentColor" stroke-width="1.2"/>
+                        <line x1="12" y1="12" x2="6" y2="17.5" stroke="currentColor" stroke-width="1.2"/>
+                        <circle cx="12" cy="4.5" r="1.4" fill="currentColor"/>
+                        <circle cx="19" cy="9.5" r="1.3" fill="currentColor"/>
+                        <circle cx="6" cy="17.5" r="1.3" fill="currentColor"/>
+                        <rect x="9.5" y="9.5" width="5" height="5" fill="var(--accent)"/>
+                    </svg>
+                </span>
+                <span class="brand-wordmark">PROJECT<span class="brand-dot">.</span>HUB</span>
             </a>
-            <nav class="site-nav">
-                <a href="#">Home</a>
-                <a href="#index">The Work</a>
-                <div class="profile-container">
-                    <!-- Note: Source set to profile.jpg. Currently a placeholder until JPG/PNG is uploaded -->
-                    <img src="assets/images/profile.jpg" alt="My Profile" class="header-profile-img">
-                </div>
+
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a href="#home" class="nav-link active" data-section="home">
+                    <span class="nav-idx">01</span> Home
+                </a>
+                <a href="#project-archive" class="nav-link" data-section="project-archive">
+                    <span class="nav-idx">02</span> Project Archive
+                </a>
+                <a href="#about" class="nav-link" data-section="about">
+                    <span class="nav-idx">03</span> About
+                </a>
+                <a href="#contact" class="nav-link" data-section="contact">
+                    <span class="nav-idx">04</span> Contact
+                </a>
             </nav>
+
+            <div class="header-actions">
+                <a
+                    href="https://www.linkedin.com/in/naman-pandey-744313379/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="header-social-link"
+                    aria-label="Connect on LinkedIn"
+                    title="LinkedIn Profile"
+                    data-cursor="LINKEDIN"
+                >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Toggle color theme"
+                    title="Switch dark / light theme"
+                >
+                    <span class="theme-indicator" aria-hidden="true"></span>
+                    <span class="theme-label" id="theme-label">DARK</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="mobile-menu-toggle"
+                    id="mobile-menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mobile-drawer"
+                >
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="container hero-inner">
-                <div class="hero-content">
-                    <h1 class="hero-title">Archive<br>Of Built<br>Projects</h1>
-                    <div class="hero-meta">
-                        <p class="hero-subtitle">An archive of applications, tools, and digital experiences.</p>
-                    </div>
-                    <a href="#index" class="btn btn-primary">
-                        View Index
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M1.5 8a.5.5 0 0 1 .5-.5h10.793L9.146 3.854a.5.5 0 1 1 .708-.708l5 5a.5.5 0 0 1 0 .708l-5 5a.5.5 0 0 1-.708-.708L12.793 8.5H2a.5.5 0 0 1-.5-.5z"/>
-                        </svg>
+    <!-- Mobile Fullscreen Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-inner container">
+            <div class="mobile-drawer-meta mono">
+                <span>NAVIGATION / INDEX</span>
+                <span id="mobile-clock">--:--:--</span>
+            </div>
+            <nav class="mobile-nav" aria-label="Mobile navigation">
+                <a href="#home" class="mobile-nav-link"><span>01</span> Home</a>
+                <a href="#project-archive" class="mobile-nav-link"><span>02</span> Project Archive</a>
+                <a href="#about" class="mobile-nav-link"><span>03</span> About</a>
+                <a href="#contact" class="mobile-nav-link"><span>04</span> Contact</a>
+            </nav>
+            <div class="mobile-drawer-footer mono">
+                <div class="mobile-social-links">
+                    <a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        PORTFOLIO ↗
+                    </a>
+                    <a href="https://www.linkedin.com/in/naman-pandey-744313379/" target="_blank" rel="noopener noreferrer">
+                        LINKEDIN ↗
                     </a>
                 </div>
-                
-                <!-- The SVG symbol replacing the bleed image -->
-                <div class="hero-visual" aria-hidden="true">
-                    <svg class="ph-symbol" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="ph-core-gradient" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0" stop-color="#8B5CF6"/>
-                                <stop offset="1" stop-color="#4F8FFF"/>
-                            </linearGradient>
-                        </defs>
-                        <circle class="ph-glow ph-glow-outer" cx="60" cy="60" r="24"/>
-                        <circle class="ph-glow ph-glow-inner" cx="60" cy="60" r="18"/>
-                        <line class="ph-line" data-delay="1" x1="60" y1="60" x2="95" y2="51" stroke="#4F8FFF" stroke-width="1.2"/>
-                        <line class="ph-line" data-delay="2" x1="60" y1="60" x2="60" y2="20" stroke="#8B5CF6" stroke-width="1.2"/>
-                        <line class="ph-line" data-delay="3" x1="60" y1="60" x2="28" y2="48" stroke="#4F8FFF" stroke-width="1.2"/>
-                        <line class="ph-line" data-delay="4" x1="60" y1="60" x2="31" y2="84" stroke="#4F8FFF" stroke-width="1.2"/>
-                        <line class="ph-line" data-delay="5" x1="60" y1="60" x2="78" y2="91" stroke="#4F8FFF" stroke-width="1.2"/>
-                        <line class="ph-line ph-line-secondary" data-delay="6" x1="60" y1="20" x2="95" y2="51" stroke="#4F8FFF" stroke-width="0.9"/>
-                        <line class="ph-line ph-line-secondary" data-delay="6" x1="28" y1="48" x2="31" y2="84" stroke="#4F8FFF" stroke-width="0.9"/>
-                        <circle class="ph-node" data-delay="1" cx="95" cy="51" r="4.5" fill="#4F8FFF"/>
-                        <circle class="ph-node" data-delay="3" cx="28" cy="48" r="4.5" fill="#4F8FFF"/>
-                        <circle class="ph-node" data-delay="4" cx="31" cy="84" r="4.5" fill="#4F8FFF"/>
-                        <circle class="ph-node" data-delay="5" cx="78" cy="91" r="4.5" fill="#4F8FFF"/>
-                        <circle class="ph-node" data-delay="2" cx="60" cy="20" r="5" fill="#8B5CF6"/>
-                        <circle class="ph-core" cx="60" cy="60" r="11" fill="url(#ph-core-gradient)"/>
-                    </svg>
+                <span>© <span id="mobile-year"></span> PROJECT.HUB</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         MAIN CONTENT
+         ================================================================ -->
+    <main id="main-content">
+
+        <!-- A. CINEMATIC HERO SECTION -->
+        <section class="hero" id="home" aria-label="Introduction">
+            <div class="hero-grid-bg" id="hero-grid-bg" aria-hidden="true"></div>
+            <div class="hero-radial-vignette" aria-hidden="true"></div>
+
+            <div class="container hero-container">
+                <!-- Top Micro Telemetry Bar -->
+                <div class="hero-telemetry mono">
+                    <div class="telemetry-item">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>ARCHIVE / ONLINE</span>
+                    </div>
+                    <div class="telemetry-divider" aria-hidden="true"></div>
+                    <div class="telemetry-item">
+                        <span>SYS.TIME / <time id="live-clock">--:--:--</time></span>
+                    </div>
+                    <div class="telemetry-divider telemetry-desktop" aria-hidden="true"></div>
+                    <div class="telemetry-item telemetry-desktop">
+                        <span id="cursor-coords">XY / 0000 : 0000</span>
+                    </div>
+                    <div class="telemetry-item telemetry-right">
+                        <span>INDEX.REV / <span id="hero-rev-year">2026</span></span>
+                    </div>
+                </div>
+
+                <!-- Asymmetric Hero Main Grid -->
+                <div class="hero-main">
+                    <div class="hero-copy">
+                        <p class="hero-kicker mono reveal-item">
+                            <span class="kicker-dash" aria-hidden="true"></span>
+                            CURATED DIGITAL ARCHIVE &amp; SYSTEMS
+                        </p>
+
+                        <h1 class="hero-title" aria-label="Digital Works. Creative Systems. Endless Experiments.">
+                            <span class="title-line"><span class="title-line-inner">DIGITAL WORKS<span class="accent-period">.</span></span></span>
+                            <span class="title-line"><span class="title-line-inner">CREATIVE <em class="serif-contrast">Systems</em><span class="accent-period">.</span></span></span>
+                            <span class="title-line"><span class="title-line-inner">ENDLESS EXPERIMENTS<span class="accent-period">.</span></span></span>
+                        </h1>
+
+                        <p class="hero-description reveal-item">
+                            A curated collection of digital products, experiments, applications, and ideas built through technology and creativity.
+                        </p>
+
+                        <div class="hero-cta-row reveal-item">
+                            <a href="#project-archive" class="btn-brutal btn-brutal-primary" data-cursor="EXPLORE">
+                                <span>EXPLORE ARCHIVE</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <polyline points="19 12 12 19 5 12"></polyline>
+                                </svg>
+                            </a>
+                            <a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-brutal-ghost" data-cursor="OPEN">
+                                <span>VIEW PORTFOLIO</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Architectural Node Blueprint Visual -->
+                    <div class="hero-blueprint" id="hero-blueprint" aria-hidden="true">
+                        <div class="blueprint-frame">
+                            <span class="corner-tick tl"></span>
+                            <span class="corner-tick tr"></span>
+                            <span class="corner-tick bl"></span>
+                            <span class="corner-tick br"></span>
+                            <div class="blueprint-tag blueprint-tag-top mono">FIG.01 / NODE TOPOLOGY</div>
+                            <svg class="ph-symbol" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+                                <circle class="bp-ring bp-ring-outer" cx="120" cy="120" r="92"/>
+                                <circle class="bp-ring bp-ring-mid" cx="120" cy="120" r="62"/>
+                                <circle class="bp-ring bp-ring-inner" cx="120" cy="120" r="32"/>
+                                <line class="bp-axis" x1="12" y1="120" x2="228" y2="120"/>
+                                <line class="bp-axis" x1="120" y1="12" x2="120" y2="228"/>
+                                <line class="ph-line ph-line-secondary" data-delay="6" x1="120" y1="36" x2="196" y2="98"/>
+                                <line class="ph-line ph-line-secondary" data-delay="6" x1="52" y1="92" x2="62" y2="174"/>
+                                <line class="ph-line ph-line-secondary" data-delay="6" x1="196" y1="98" x2="160" y2="188"/>
+                                <line class="ph-line" data-delay="1" x1="120" y1="120" x2="196" y2="98"/>
+                                <line class="ph-line" data-delay="2" x1="120" y1="120" x2="120" y2="36"/>
+                                <line class="ph-line" data-delay="3" x1="120" y1="120" x2="52" y2="92"/>
+                                <line class="ph-line" data-delay="4" x1="120" y1="120" x2="62" y2="174"/>
+                                <line class="ph-line" data-delay="5" x1="120" y1="120" x2="160" y2="188"/>
+                                <g class="ph-node" data-delay="1">
+                                    <circle cx="196" cy="98" r="9" class="node-halo"/>
+                                    <circle cx="196" cy="98" r="4" class="node-fill"/>
+                                </g>
+                                <g class="ph-node" data-delay="2">
+                                    <circle cx="120" cy="36" r="10" class="node-halo-accent"/>
+                                    <circle cx="120" cy="36" r="4.5" class="node-fill-accent"/>
+                                </g>
+                                <g class="ph-node" data-delay="3">
+                                    <circle cx="52" cy="92" r="8" class="node-halo"/>
+                                    <circle cx="52" cy="92" r="3.5" class="node-fill"/>
+                                </g>
+                                <g class="ph-node" data-delay="4">
+                                    <circle cx="62" cy="174" r="8" class="node-halo"/>
+                                    <circle cx="62" cy="174" r="3.5" class="node-fill"/>
+                                </g>
+                                <g class="ph-node" data-delay="5">
+                                    <circle cx="160" cy="188" r="8" class="node-halo"/>
+                                    <circle cx="160" cy="188" r="3.5" class="node-fill"/>
+                                </g>
+                                <g class="ph-core">
+                                    <rect x="106" y="106" width="28" height="28" class="core-outer"/>
+                                    <rect x="114" y="114" width="12" height="12" class="core-inner"/>
+                                </g>
+                            </svg>
+                            <div class="blueprint-tag blueprint-tag-bottom mono">
+                                <span>STATUS: ACTIVE</span>
+                                <span id="blueprint-node-count">03 NODES</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Footer Strip: Quick Jump to Scroll Exhibition -->
+                <div class="hero-footer-bar">
+                    <div class="hero-index-strip mono" id="hero-index-strip" aria-label="Quick project links">
+                        <!-- Dynamically populated from js/projects-data.js -->
+                    </div>
+
+                    <a href="#project-archive" class="scroll-cue mono" aria-label="Scroll to Project Archive">
+                        <span class="scroll-cue-text">SCROLL TO EXPLORE</span>
+                        <span class="scroll-cue-track" aria-hidden="true">
+                            <span class="scroll-cue-runner"></span>
+                        </span>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <section id="index" class="index-section">
+        <!-- ARCHITECTURAL MARQUEE STRIP -->
+        <div class="marquee-band" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item">PROJECT.HUB</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">DIGITAL WORKS</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">AI PLATFORMS</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">CREATIVE SYSTEMS</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">WEB ARCHITECTURE</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">ENDLESS EXPERIMENTS</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">PROJECT.HUB</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">DIGITAL WORKS</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">AI PLATFORMS</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">CREATIVE SYSTEMS</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">WEB ARCHITECTURE</span>
+                <span class="marquee-sep">◆</span>
+                <span class="marquee-item">ENDLESS EXPERIMENTS</span>
+                <span class="marquee-sep">◆</span>
+            </div>
+        </div>
+
+        <!-- B. SELECTED PROJECTS — EDITORIAL ALTERNATING SHOWCASE -->
+        <section class="section showcase-section" id="project-archive" aria-labelledby="project-archive-heading">
+            <!-- Backward-compatibility anchors -->
+            <span id="archive" class="anchor-alias" aria-hidden="true"></span>
+            <span id="index" class="anchor-alias" aria-hidden="true"></span>
+
             <div class="container">
-                
-                <header class="index-header">
-                    <div class="index-heading">
-                        <h2>Index</h2>
-                        <span class="index-count" id="results-count">000</span>
+                <header class="section-header showcase-header">
+                    <div class="showcase-meta-row mono">
+                        <div class="section-meta">
+                            <span class="section-num">01</span>
+                            <span class="section-sep">/</span>
+                            <span>SELECTED PROJECTS</span>
+                        </div>
+                        <span class="showcase-count-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span id="showcase-count">03</span> SELECTED PROJECTS<span class="accent-dot">.</span>
+                        </span>
                     </div>
 
-                    <div class="controls-bar">
-                        <div class="filter-tabs" id="category-filters">
-                            <button class="filter-tab active" data-category="All">All</button>
-                            <button class="filter-tab" data-category="Web">Web</button>
-                            <button class="filter-tab" data-category="App">App</button>
-                            <button class="filter-tab" data-category="AI">AI</button>
-                            <button class="filter-tab" data-category="Tools">Tools</button>
-                            <button class="filter-tab" data-category="Other">Other</button>
-                        </div>
-                        
-                        <div class="search-wrapper">
-                            <button id="search-toggle" aria-label="Toggle search">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                </svg>
-                            </button>
-                            <div class="search-input-container">
-                                <input type="text" id="search-input" placeholder="Search index..." aria-label="Search projects">
-                            </div>
-                        </div>
+                    <div class="section-title-row">
+                        <h2 id="project-archive-heading" class="section-title showcase-heading">
+                            PROJECTS THAT<br>
+                            DEFINE MY <em class="serif-contrast">Work</em><span class="accent-period">.</span>
+                        </h2>
+                        <p class="section-lead">
+                            A curated collection of digital products, AI-powered experiences, and creative experiments built with technology and imagination.
+                        </p>
                     </div>
                 </header>
 
-                <div class="project-grid" id="project-grid">
-                    <!-- Cards will be injected here by JS -->
+                <!-- Alternating Editorial Project Showcases (Static HTML + Enhanced by JS) -->
+                <div class="showcase-list" id="showcase-list">
+                    <article class="showcase-item reveal-on-scroll" id="project-namans-portfolio" data-id="namans-portfolio">
+                        <div class="showcase-connector mono" aria-hidden="true">
+                            <span class="connector-num">001</span>
+                            <span class="connector-line"></span>
+                            <span class="connector-status"><span class="status-dot"></span><span>LIVE</span></span>
+                        </div>
+                        <div class="showcase-grid">
+                            <a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer" class="showcase-visual" aria-label="Open Naman's Portfolio live website" data-cursor="OPEN">
+                                <span class="corner-tick tl"></span>
+                                <span class="corner-tick tr"></span>
+                                <span class="corner-tick bl"></span>
+                                <span class="corner-tick br"></span>
+                                <div class="showcase-visual-frame">
+                                    <img src="assets/images/portfolio.jpg" alt="Naman's Portfolio visual preview" class="showcase-image" data-parallax loading="eager">
+                                </div>
+                                <div class="showcase-visual-bar mono">
+                                    <span>001 / naman9693.vercel.app</span>
+                                    <span class="visual-bar-arrow" aria-hidden="true">↗</span>
+                                </div>
+                            </a>
+                            <div class="showcase-info">
+                                <div class="showcase-index-row mono stagger-1">
+                                    <span class="showcase-number">001</span>
+                                    <span class="showcase-cat">WEB / PORTFOLIO</span>
+                                </div>
+                                <h3 class="showcase-title stagger-2">
+                                    <a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer" class="title-underline-link" data-cursor="OPEN">Naman&rsquo;s Portfolio</a>
+                                </h3>
+                                <p class="showcase-description stagger-3">An AI-focused developer portfolio showcasing my skills, experience, projects, and modern web development work.</p>
+                                <div class="tech-stack-row showcase-tags stagger-3">
+                                    <span class="tech-chip">HTML</span>
+                                    <span class="tech-chip">CSS</span>
+                                    <span class="tech-chip">JavaScript</span>
+                                    <span class="tech-chip">Font Awesome</span>
+                                </div>
+                                <div class="showcase-actions stagger-4">
+                                    <a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-brutal-accent showcase-cta" data-cursor="LAUNCH">
+                                        <span>VIEW LIVE PROJECT</span>
+                                        <svg class="cta-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                    </a>
+                                    <button type="button" class="link-action js-inspect-btn" data-id="namans-portfolio" data-cursor="DETAILS"><span>PROJECT DETAILS</span><span aria-hidden="true">+</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="showcase-item reveal-on-scroll is-reversed" id="project-rythos-ai" data-id="rythos-ai">
+                        <div class="showcase-connector mono" aria-hidden="true">
+                            <span class="connector-num">002</span>
+                            <span class="connector-line"></span>
+                            <span class="connector-status"><span class="status-dot"></span><span>LIVE</span></span>
+                        </div>
+                        <div class="showcase-grid">
+                            <a href="https://rythos-ai.vercel.app/" target="_blank" rel="noopener noreferrer" class="showcase-visual" aria-label="Open Rythos AI live website" data-cursor="OPEN">
+                                <span class="corner-tick tl"></span>
+                                <span class="corner-tick tr"></span>
+                                <span class="corner-tick bl"></span>
+                                <span class="corner-tick br"></span>
+                                <div class="showcase-visual-frame">
+                                    <img src="assets/images/rythos-ai.jpg" alt="Rythos AI visual preview" class="showcase-image" data-parallax loading="lazy">
+                                </div>
+                                <div class="showcase-visual-bar mono">
+                                    <span>002 / rythos-ai.vercel.app</span>
+                                    <span class="visual-bar-arrow" aria-hidden="true">↗</span>
+                                </div>
+                            </a>
+                            <div class="showcase-info">
+                                <div class="showcase-index-row mono stagger-1">
+                                    <span class="showcase-number">002</span>
+                                    <span class="showcase-cat">AI / SAAS</span>
+                                </div>
+                                <h3 class="showcase-title stagger-2">
+                                    <a href="https://rythos-ai.vercel.app/" target="_blank" rel="noopener noreferrer" class="title-underline-link" data-cursor="OPEN">Rythos AI</a>
+                                </h3>
+                                <p class="showcase-description stagger-3">An AI-powered platform designed to deliver intelligent experiences through modern AI technology.</p>
+                                <div class="tech-stack-row showcase-tags stagger-3">
+                                    <span class="tech-chip">HTML</span>
+                                    <span class="tech-chip">CSS</span>
+                                    <span class="tech-chip">JavaScript</span>
+                                    <span class="tech-chip">GSAP</span>
+                                    <span class="tech-chip">Lucide Icons</span>
+                                </div>
+                                <div class="showcase-actions stagger-4">
+                                    <a href="https://rythos-ai.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-brutal-accent showcase-cta" data-cursor="LAUNCH">
+                                        <span>VIEW LIVE PROJECT</span>
+                                        <svg class="cta-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                    </a>
+                                    <button type="button" class="link-action js-inspect-btn" data-id="rythos-ai" data-cursor="DETAILS"><span>PROJECT DETAILS</span><span aria-hidden="true">+</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="showcase-item reveal-on-scroll" id="project-prompt-war" data-id="prompt-war">
+                        <div class="showcase-connector mono" aria-hidden="true">
+                            <span class="connector-num">003</span>
+                            <span class="connector-line"></span>
+                            <span class="connector-status"><span class="status-dot"></span><span>LIVE</span></span>
+                        </div>
+                        <div class="showcase-grid">
+                            <a href="https://prompt-war-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="showcase-visual" aria-label="Open Prompt War live website" data-cursor="OPEN">
+                                <span class="corner-tick tl"></span>
+                                <span class="corner-tick tr"></span>
+                                <span class="corner-tick bl"></span>
+                                <span class="corner-tick br"></span>
+                                <div class="showcase-visual-frame">
+                                    <img src="assets/images/prompt-war.jpg" alt="Prompt War visual preview" class="showcase-image" data-parallax loading="lazy">
+                                </div>
+                                <div class="showcase-visual-bar mono">
+                                    <span>003 / prompt-war-two.vercel.app</span>
+                                    <span class="visual-bar-arrow" aria-hidden="true">↗</span>
+                                </div>
+                            </a>
+                            <div class="showcase-info">
+                                <div class="showcase-index-row mono stagger-1">
+                                    <span class="showcase-number">003</span>
+                                    <span class="showcase-cat">AI / WEB APPLICATION</span>
+                                </div>
+                                <h3 class="showcase-title stagger-2">
+                                    <a href="https://prompt-war-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="title-underline-link" data-cursor="OPEN">Prompt War</a>
+                                </h3>
+                                <p class="showcase-description stagger-3">A creative AI-powered platform built around prompt-based experimentation and interactive experiences.</p>
+                                <div class="tech-stack-row showcase-tags stagger-3">
+                                    <span class="tech-chip">React</span>
+                                    <span class="tech-chip">Vite</span>
+                                    <span class="tech-chip">CSS</span>
+                                    <span class="tech-chip">Gemini AI</span>
+                                    <span class="tech-chip">Lucide Icons</span>
+                                    <span class="tech-chip">PWA</span>
+                                </div>
+                                <div class="showcase-actions stagger-4">
+                                    <a href="https://prompt-war-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-brutal-accent showcase-cta" data-cursor="LAUNCH">
+                                        <span>VIEW LIVE PROJECT</span>
+                                        <svg class="cta-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                    </a>
+                                    <button type="button" class="link-action js-inspect-btn" data-id="prompt-war" data-cursor="DETAILS"><span>PROJECT DETAILS</span><span aria-hidden="true">+</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. ABOUT / CAPABILITIES SECTION -->
+        <section class="section about-section" id="about" aria-labelledby="about-heading">
+            <div class="container">
+                <header class="section-header">
+                    <div class="section-meta mono">
+                        <span class="section-num">02</span>
+                        <span class="section-sep">/</span>
+                        <span>DISCIPLINES &amp; ARCHITECTURE</span>
+                    </div>
+                    <h2 id="about-heading" class="section-title">SYSTEM <em class="serif-contrast">Capabilities</em></h2>
+                </header>
+
+                <div class="about-grid">
+                    <aside class="about-identity reveal-on-scroll">
+                        <div class="portrait-frame">
+                            <span class="corner-tick tl"></span>
+                            <span class="corner-tick tr"></span>
+                            <span class="corner-tick bl"></span>
+                            <span class="corner-tick br"></span>
+                            <img src="assets/images/profile.jpg" alt="Portrait of Naman Kumar Pandey" class="about-portrait" loading="lazy">
+                        </div>
+                        <div class="portrait-caption mono">
+                            <span>ORIGIN / PROJECT.HUB</span>
+                            <span>MODE / LIVE ARCHIVE</span>
+                        </div>
+                        <p class="about-manifesto">
+                            Project Hub is a living exhibition documenting modern web applications, AI-powered platforms, and creative software experiments in one uncluttered architectural space.
+                        </p>
+                        <div class="about-identity-links">
+                            <a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer" class="manifesto-link mono" data-cursor="OPEN">
+                                <span>EXPLORE FULL PORTFOLIO</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/naman-pandey-744313379/" target="_blank" rel="noopener noreferrer" class="manifesto-link manifesto-link-linkedin mono" data-cursor="LINKEDIN">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                                <span>LINKEDIN PROFILE</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </aside>
+
+                    <div class="capabilities-list" id="capabilities-list">
+                        <article class="capability-row reveal-on-scroll" data-expanded="true">
+                            <button type="button" class="capability-trigger" aria-expanded="true">
+                                <span class="cap-index mono">01</span>
+                                <span class="cap-title">Web Development</span>
+                                <span class="cap-domain mono">FRONTEND / ARCHITECTURE</span>
+                                <span class="cap-plus" aria-hidden="true"></span>
+                            </button>
+                            <div class="capability-panel">
+                                <div class="capability-panel-inner">
+                                    <p>Responsive, fast web applications built with semantic HTML, modern CSS systems, React, Vite, and modular JavaScript focused on clarity and precision.</p>
+                                    <div class="cap-tags mono">
+                                        <span>HTML / CSS</span>
+                                        <span>JAVASCRIPT</span>
+                                        <span>REACT</span>
+                                        <span>VITE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="capability-row reveal-on-scroll" data-expanded="false">
+                            <button type="button" class="capability-trigger" aria-expanded="false">
+                                <span class="cap-index mono">02</span>
+                                <span class="cap-title">Artificial Intelligence</span>
+                                <span class="cap-domain mono">LLM / INTERFACES</span>
+                                <span class="cap-plus" aria-hidden="true"></span>
+                            </button>
+                            <div class="capability-panel">
+                                <div class="capability-panel-inner">
+                                    <p>AI-powered workspaces and student mentoring tools crafted to turn language models into intuitive, goal-driven digital products.</p>
+                                    <div class="cap-tags mono">
+                                        <span>GEMINI AI</span>
+                                        <span>AI UX</span>
+                                        <span>PROMPT SYSTEMS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="capability-row reveal-on-scroll" data-expanded="false">
+                            <button type="button" class="capability-trigger" aria-expanded="false">
+                                <span class="cap-index mono">03</span>
+                                <span class="cap-title">Motion &amp; Interaction</span>
+                                <span class="cap-domain mono">GSAP / SCROLL DESIGN</span>
+                                <span class="cap-plus" aria-hidden="true"></span>
+                            </button>
+                            <div class="capability-panel">
+                                <div class="capability-panel-inner">
+                                    <p>Intentional scroll-linked reveals, architectural transitions, and restrained hover states powered by IntersectionObserver, GSAP, and CSS motion.</p>
+                                    <div class="cap-tags mono">
+                                        <span>GSAP</span>
+                                        <span>SCROLL CHOREOGRAPHY</span>
+                                        <span>REDUCED MOTION</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="capability-row reveal-on-scroll" data-expanded="false">
+                            <button type="button" class="capability-trigger" aria-expanded="false">
+                                <span class="cap-index mono">04</span>
+                                <span class="cap-title">Software Engineering</span>
+                                <span class="cap-domain mono">SYSTEMS / PWA</span>
+                                <span class="cap-plus" aria-hidden="true"></span>
+                            </button>
+                            <div class="capability-panel">
+                                <div class="capability-panel-inner">
+                                    <p>Clean, maintainable architecture, progressive web app support, accessible controls, and resilient fallbacks engineered for real-world deployment.</p>
+                                    <div class="cap-tags mono">
+                                        <span>MODULAR JS</span>
+                                        <span>PWA</span>
+                                        <span>ACCESSIBILITY</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="capability-row reveal-on-scroll" data-expanded="false">
+                            <button type="button" class="capability-trigger" aria-expanded="false">
+                                <span class="cap-index mono">05</span>
+                                <span class="cap-title">Digital Experiments</span>
+                                <span class="cap-domain mono">CONCEPTS / R&amp;D</span>
+                                <span class="cap-plus" aria-hidden="true"></span>
+                            </button>
+                            <div class="capability-panel">
+                                <div class="capability-panel-inner">
+                                    <p>Focused explorations testing new ideas at the intersection of creative engineering, interface systems, and emerging AI tools.</p>
+                                    <div class="cap-tags mono">
+                                        <span>PROTOTYPES</span>
+                                        <span>INTERACTION</span>
+                                        <span>EXPLORATION</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- D. BOLD CONTACT / CTA SECTION -->
+        <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+            <div class="contact-grid-bg" aria-hidden="true"></div>
+            <div class="container contact-inner">
+                <div class="section-meta mono">
+                    <span class="section-num">03</span>
+                    <span class="section-sep">/</span>
+                    <span>INITIATE CONNECTION</span>
                 </div>
 
-                <div class="empty-state" id="empty-state" style="display: none;">
-                    <p class="empty-message">No entries match the current criteria.</p>
-                    <button class="btn btn-secondary" id="clear-filters-btn">Clear filters</button>
-                </div>
+                <h2 id="contact-heading" class="contact-headline reveal-on-scroll">
+                    HAVE AN IDEA?<br>
+                    LET&rsquo;S BUILD SOMETHING<br>
+                    <em class="serif-contrast accent-underline">Extraordinary.</em>
+                </h2>
 
+                <div class="contact-bottom reveal-on-scroll">
+                    <p class="contact-copy">
+                        Connect professionally on LinkedIn or visit the full portfolio for collaborations, projects, and direct inquiries.
+                    </p>
+                    <div class="contact-actions">
+                        <a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-brutal-accent" data-cursor="OPEN">
+                            <span>VISIT MY PORTFOLIO</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/naman-pandey-744313379/" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-brutal-outline" data-cursor="LINKEDIN">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                            <span>LINKEDIN</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <button type="button" class="btn-brutal btn-brutal-outline" id="copy-link-btn" data-url="https://project-hub-9693.vercel.app/" data-cursor="COPY">
+                            <span id="copy-link-text">COPY ARCHIVE URL</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
+    <!-- E. STUDIO FOOTER -->
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <span class="logo-text small">Project Hub</span>
-            <p>&copy; <span id="current-year"></span>. All rights reserved.</p>
-            <a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                View Portfolio
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-            </a>
+        <div class="container">
+            <div class="footer-hero-row">
+                <div class="footer-wordmark-wrap" aria-hidden="true">
+                    <span class="footer-wordmark">PROJECT<span class="accent-dot">.</span>HUB</span>
+                </div>
+                <p class="footer-statement mono">
+                    DIGITAL WORKS.<br>
+                    CREATIVE SYSTEMS.<br>
+                    ENDLESS EXPERIMENTS.
+                </p>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-label mono">NAVIGATION</span>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#project-archive">Project Archive</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <span class="footer-label mono">CONNECT</span>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="https://www.linkedin.com/in/naman-pandey-744313379/" target="_blank" rel="noopener noreferrer">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                                LinkedIn <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                Portfolio <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <span class="footer-label mono">LIVE ARCHIVE</span>
+                    <ul class="footer-links" id="footer-project-links">
+                        <li><a href="https://naman9693.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="footer-proj-idx mono">001</span><span>Naman&rsquo;s Portfolio</span><span aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://rythos-ai.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="footer-proj-idx mono">002</span><span>Rythos AI</span><span aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://prompt-war-two.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="footer-proj-idx mono">003</span><span>Prompt War</span><span aria-hidden="true">↗</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom mono">
+                <span>&copy; <span id="current-year"></span> PROJECT.HUB. ALL RIGHTS RESERVED.</span>
+                <span class="footer-status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>EDITION V2.0 / OPERATIONAL</span>
+                </span>
+                <a href="#home" class="back-to-top" id="back-to-top">
+                    BACK TO TOP <span aria-hidden="true">↑</span>
+                </a>
+            </div>
         </div>
     </footer>
 
+    <!-- Quick-View Project Inspection Drawer -->
+    <div class="drawer-backdrop" id="project-drawer-backdrop" hidden>
+        <aside class="project-drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+            <div class="drawer-header mono">
+                <span id="drawer-index">PROJECT INDEX / 001</span>
+                <button type="button" class="drawer-close" id="drawer-close" aria-label="Close project details">
+                    <span>CLOSE</span>
+                    <span aria-hidden="true">[×]</span>
+                </button>
+            </div>
+            <div class="drawer-body" id="drawer-body"></div>
+        </aside>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Service Worker Registration (production only; clears stale SW caches on localhost) -->
     <script>
         if ('serviceWorker' in navigator) {
+            const isLocalhost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
-                    .then(registration => {
-                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
-                    })
-                    .catch(err => {
-                        console.error('ServiceWorker registration failed: ', err);
+                if (isLocalhost) {
+                    navigator.serviceWorker.getRegistrations().then((regs) => {
+                        regs.forEach((reg) => reg.unregister());
                     });
+                    if ('caches' in window) {
+                        caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
+                    }
+                    return;
+                }
+                navigator.serviceWorker.register('/sw.js').catch((err) => {
+                    console.error('ServiceWorker registration failed:', err);
+                });
             });
         }
     </script>

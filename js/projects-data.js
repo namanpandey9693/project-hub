@@ -2,28 +2,34 @@ export const projects = [
   {
     id: "namans-portfolio",
     name: "Naman's Portfolio",
-    description: "An AI-focused developer portfolio showcasing my work, projects, skills, and modern web experiences.",
+    description:
+      "An AI-focused developer portfolio showcasing my skills, experience, projects, and modern web development work.",
     image: "assets/images/portfolio.jpg",
     url: "https://naman9693.vercel.app/",
-    category: "Web / AI",
-    technologies: ["Next.js", "React"]
+    category: "Web / Portfolio",
+    technologies: ["HTML", "CSS", "JavaScript", "Font Awesome"],
+    status: "LIVE"
   },
   {
     id: "rythos-ai",
     name: "Rythos AI",
-    description: "An intelligent AI assistant designed to help you think, create, and get things done faster.",
+    description:
+      "An AI-powered platform designed to deliver intelligent experiences through modern AI technology.",
     image: "assets/images/rythos-ai.jpg",
     url: "https://rythos-ai.vercel.app/",
-    category: "AI",
-    technologies: ["React", "Next.js", "OpenAI"]
+    category: "AI / SaaS",
+    technologies: ["HTML", "CSS", "JavaScript", "GSAP", "Lucide Icons"],
+    status: "LIVE"
   },
   {
     id: "prompt-war",
     name: "Prompt War",
-    description: "Challenge AI models with creative prompts and see who gives the best response.",
+    description:
+      "A creative AI-powered platform built around prompt-based experimentation and interactive experiences.",
     image: "assets/images/prompt-war.jpg",
     url: "https://prompt-war-two.vercel.app/",
-    category: "AI",
-    technologies: ["Next.js", "OpenAI", "Tailwind CSS"]
+    category: "AI / Web Application",
+    technologies: ["React", "Vite", "CSS", "Gemini AI", "Lucide Icons", "PWA"],
+    status: "LIVE"
   }
 ];
